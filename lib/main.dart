@@ -49,7 +49,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             Icon(
               Icons.flutter_dash,
               size: 100,
-              color: isClicked ? Colors.green : Colors.blue,
+              color: isClicked ? const Color.fromARGB(255, 29, 168, 34) : Colors.blue,
             ),
             const SizedBox(height: 30),
             ElevatedButton(

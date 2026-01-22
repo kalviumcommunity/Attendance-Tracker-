@@ -5,7 +5,6 @@
 
 The goal of this project is to create a **simple, accessible, and user-friendly interface** that can later be expanded into a full-fledged student management system. This initial version focuses on implementing a **Welcome Screen UI**, which demonstrates Flutter’s core concepts such as widget layout, state management, and user interaction.
 
----
 
 ## 📂 Folder Structure
 
@@ -127,7 +126,6 @@ Academic dashboards
 
 Authentication and navigation
 
-Early understanding of state management helps in building interactive and dynamic UIs in the future.
 
 🎯 Future Enhancements
 Attendance marking and history
