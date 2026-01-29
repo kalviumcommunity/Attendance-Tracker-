@@ -1,6 +1,19 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'core/theme.dart';
+import 'features/auth/login_screen.dart';
+import 'features/dashboard/home_screen.dart';
+import 'services/auth_service.dart';
+// import 'firebase_options.dart'; // User needs to generate this
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  
+  // NOTE: User must replace this with their actual Firebase configuration or use flutterfire configure
+  // For now, we assume standard setup or that they have added google-services.json
+  await Firebase.initializeApp(); 
+  
   runApp(const MyApp());
 }
 
@@ -9,60 +22,32 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: const WelcomeScreen(),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => AuthService()),
+      ],
+      child: MaterialApp(
+        title: 'Student Tracker',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.lightTheme,
+        home: const AuthWrapper(),
+      ),
     );
   }
 }
 
-class WelcomeScreen extends StatefulWidget {
-  const WelcomeScreen({super.key});
-
-  @override
-  State<WelcomeScreen> createState() => _WelcomeScreenState();
-}
-
-class _WelcomeScreenState extends State<WelcomeScreen> {
-  bool isClicked = false;
+class AuthWrapper extends StatelessWidget {
+  const AuthWrapper({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Welcome'),
-        centerTitle: true,
-      ),
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              isClicked ? 'Button Clicked!' : 'Welcome to Flutter',
-              style: TextStyle(
-                fontSize: 26,
-                fontWeight: FontWeight.bold,
-                color: isClicked ? Colors.green : Colors.black,
-              ),
-            ),
-            const SizedBox(height: 20),
-            Icon(
-              Icons.flutter_dash,
-              size: 100,
-              color: isClicked ? const Color.fromARGB(255, 29, 168, 34) : Colors.blue,
-            ),
-            const SizedBox(height: 30),
-            ElevatedButton(
-              onPressed: () {
-                setState(() {
-                  isClicked = !isClicked;
-                });
-              },
-              child: const Text('Click Me'),
-            ),
-          ],
-        ),
-      ),
-    );
+    final authService = Provider.of<AuthService>(context);
+    
+    // Check auth state
+    if (authService.user == null) {
+      return const LoginScreen();
+    } else {
+      return const HomeScreen();
+    }
   }
 }
