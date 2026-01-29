@@ -5,14 +5,14 @@ import 'core/theme.dart';
 import 'features/auth/login_screen.dart';
 import 'features/dashboard/home_screen.dart';
 import 'services/auth_service.dart';
-// import 'firebase_options.dart'; // User needs to generate this
+import 'firebase_options.dart'; // User needs to configure this
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
-  // NOTE: User must replace this with their actual Firebase configuration or use flutterfire configure
-  // For now, we assume standard setup or that they have added google-services.json
-  await Firebase.initializeApp(); 
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  ); 
   
   runApp(const MyApp());
 }

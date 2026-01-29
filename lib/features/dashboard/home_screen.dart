@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../services/auth_service.dart';
 import '../students/student_list_screen.dart';
+import '../reports/reports_screen.dart';
+import '../settings/settings_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -58,7 +60,10 @@ class HomeScreen extends StatelessWidget {
               Icons.analytics,
               Colors.orange,
               () {
-                 // Placeholder for reports
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const ReportsScreen()),
+                );
               },
             ),
              _buildDashboardCard(
@@ -67,7 +72,10 @@ class HomeScreen extends StatelessWidget {
               Icons.settings,
               Colors.grey,
               () {
-                 // Placeholder for settings
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const SettingsScreen()),
+                );
               },
             ),
           ],
